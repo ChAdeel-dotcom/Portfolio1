@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronCore Fitness | Gym in Bahawalpur</title>
+<meta name="description" content="IronCore Fitness - a modern gym website with programs, membership plans, BMI calculator and contact form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0f;--bg2:#141418;--card:#1a1a20;--text:#f2f2f5;--muted:#9a9aa8;--ac:#ff5a1f;--ac2:#ffb020;--border:rgba(255,255,255,.08)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,92%);margin:auto}
+section{padding:90px 0}
+h1,h2,h3,.logo{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+h2{font-size:clamp(2.2rem,5vw,3.2rem);font-weight:800;line-height:1.05;margin-bottom:12px}
+h2 span,h1 span{color:var(--ac)}
+.tag{color:var(--ac2);font-weight:600;letter-spacing:.18em;font-size:.8rem;text-transform:uppercase;display:block;margin-bottom:8px}
+.sub{color:var(--muted);max-width:560px;margin-bottom:40px}
+.btn{display:inline-block;padding:14px 30px;border-radius:6px;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.main{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#111;box-shadow:0 10px 30px rgba(255,90,31,.35)}
+.btn.line{border:1.5px solid var(--border);background:transparent;color:var(--text)}
+
+header{position:fixed;top:0;width:100%;z-index:50;background:rgba(13,13,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-size:1.7rem;font-weight:800}
+.logo span{color:var(--ac)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{color:var(--muted);font-weight:500;font-size:.92rem;transition:color .2s}
+.links a:hover{color:var(--text)}
+.links .btn{padding:9px 20px;color:#111}
+.burger{display:none;background:none;border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:8px;font-size:1.2rem;cursor:pointer}
+
+#home{min-height:100vh;display:flex;align-items:center;padding-top:90px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 80% 20%,rgba(255,90,31,.25),transparent 45%),radial-gradient(circle at 10% 90%,rgba(255,176,32,.12),transparent 40%),var(--bg)}
+#home::after{content:"💪";position:absolute;right:-20px;bottom:-30px;font-size:min(46vw,430px);opacity:.07;transform:rotate(-12deg)}
+.hero{position:relative;z-index:1;max-width:680px}
+.hero .pill{display:inline-block;border:1px solid var(--ac);color:var(--ac2);padding:5px 14px;border-radius:30px;font-size:.8rem;font-weight:600;letter-spacing:.1em;margin-bottom:18px}
+h1{font-size:clamp(3rem,10vw,6rem);font-weight:800;line-height:.95;margin-bottom:20px}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:520px;margin-bottom:30px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+
+.stats{background:var(--bg2);padding:44px 0;border-block:1px solid var(--border)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{font-family:'Barlow Condensed',sans-serif;font-size:3rem;color:var(--ac);display:block;line-height:1}
+.stats span{color:var(--muted);font-size:.9rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-8px);border-color:var(--ac)}
+.card .ico{font-size:2.2rem;margin-bottom:14px}
+.card h3{font-size:1.5rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+.alt{background:var(--bg2)}
+
+.plan{text-align:center;position:relative}
+.plan .price{font-family:'Barlow Condensed',sans-serif;font-size:3rem;font-weight:800;margin:10px 0}
+.plan .price small{font-size:1rem;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;margin:16px 0 24px;color:var(--muted);font-size:.95rem}
+.plan li{padding:7px 0;border-bottom:1px solid var(--border)}
+.plan li::before{content:"✓ ";color:var(--ac2);font-weight:700}
+.plan.pop{border-color:var(--ac);box-shadow:0 20px 50px rgba(255,90,31,.2)}
+.plan.pop::before{content:"MOST POPULAR";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--ac);color:#111;font-size:.7rem;font-weight:700;padding:4px 14px;border-radius:20px;letter-spacing:.1em}
+
+.bmi{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;display:grid;gap:14px}
+input,textarea,select{width:100%;padding:13px 15px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:1rem;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--ac)}
+textarea{min-height:110px;resize:vertical}
+#bmiOut{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;min-height:2em;color:var(--ac2)}
+.time{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);color:var(--muted)}
+.time b{color:var(--text);font-weight:600}
+
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.info p{margin-bottom:14px;color:var(--muted)}
+.info b{color:var(--text);display:block}
+#ok{color:#4ade80;font-weight:600;min-height:1.5em}
+footer{padding:28px 0;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
+footer a{color:var(--ac2)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:820px){
+  .bmi,.contact{grid-template-columns:1fr}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .burger{display:block}
+  .links{display:none;position:absolute;top:68px;left:0;width:100%;flex-direction:column;background:var(--bg);padding:22px 0;gap:18px;border-bottom:1px solid var(--border)}
+  .links.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#home" class="logo">Iron<span>Core</span></a>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#plans">Plans</a>
+      <a href="#bmi">BMI</a>
+      <a href="#contact">Contact</a>
+      <a href="#plans" class="btn main">Join Now</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </nav>
+</header>
+
+<section id="home">
+  <div class="wrap hero">
+    <span class="pill">BAHAWALPUR'S FITNESS CLUB</span>
+    <h1>Build your <span>strength.</span><br>Change your life.</h1>
+    <p>Modern equipment, certified trainers and programs for every level. Start your fitness journey with IronCore today.</p>
+    <div class="btns">
+      <a href="#plans" class="btn main">View Plans</a>
+      <a href="#bmi" class="btn line">Check Your BMI</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b data-n="500" data-s="+">0</b><span>Members</span></div>
+    <div><b data-n="12">0</b><span>Expert Trainers</span></div>
+    <div><b data-n="30" data-s="+">0</b><span>Weekly Classes</span></div>
+    <div><b data-n="5">0</b><span>Years of Service</span></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <span class="tag">About us</span>
+    <h2>More than a gym, it's a <span>community</span></h2>
+    <p class="sub">IronCore Fitness is a friendly gym where beginners and athletes train side by side. We focus on proper form, steady progress and a clean, motivating space.</p>
+    <div class="grid">
+      <div class="card reveal"><div class="ico">🏋️</div><h3>Modern Equipment</h3><p>Free weights, machines and cardio gear that are cleaned and maintained daily.</p></div>
+      <div class="card reveal"><div class="ico">🧑‍🏫</div><h3>Expert Trainers</h3><p>Certified coaches who guide you with a plan that fits your goal.</p></div>
+      <div class="card reveal"><div class="ico">🕒</div><h3>Flexible Timings</h3><p>Open early morning to late night, with separate sessions available.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="alt">
+  <div class="wrap">
+    <span class="tag">Programs</span>
+    <h2>Pick your <span>training</span></h2>
+    <p class="sub">Whatever your goal is, we have a program that fits it.</p>
+    <div class="grid">
+      <div class="card reveal"><div class="ico">💪</div><h3>Muscle Building</h3><p>Strength and hypertrophy training with progressive overload.</p></div>
+      <div class="card reveal"><div class="ico">🔥</div><h3>Fat Loss</h3><p>Cardio, HIIT and diet guidance to help you lose weight safely.</p></div>
+      <div class="card reveal"><div class="ico">🥊</div><h3>Boxing & Cardio</h3><p>High-energy group classes to build stamina and burn calories.</p></div>
+      <div class="card reveal"><div class="ico">🧘</div><h3>Yoga & Mobility</h3><p>Stretching and recovery sessions for flexibility and balance.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <span class="tag">Membership</span>
+    <h2>Simple <span>pricing</span></h2>
+    <p class="sub">Sample prices for this demo website. No hidden charges.</p>
+    <div class="grid">
+      <div class="card plan reveal"><h3>Basic</h3><div class="price">Rs 3,000<small> /month</small></div>
+        <ul><li>Gym floor access</li><li>Locker room</li><li>Basic workout plan</li></ul>
+        <a href="#contact" class="btn line">Choose Basic</a></div>
+      <div class="card plan pop reveal"><h3>Standard</h3><div class="price">Rs 4,500<small> /month</small></div>
+        <ul><li>Everything in Basic</li><li>Group classes</li><li>Trainer guidance</li><li>Diet chart</li></ul>
+        <a href="#contact" class="btn main">Choose Standard</a></div>
+      <div class="card plan reveal"><h3>Premium</h3><div class="price">Rs 6,500<small> /month</small></div>
+        <ul><li>Everything in Standard</li><li>Personal trainer</li><li>Progress tracking</li><li>Supplement advice</li></ul>
+        <a href="#contact" class="btn line">Choose Premium</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="bmi" class="alt">
+  <div class="wrap bmi">
+    <div>
+      <span class="tag">Tools</span>
+      <h2>Check your <span>BMI</span></h2>
+      <p class="sub">Enter your height and weight to see your Body Mass Index. It is only a rough guide, so ask our trainers for proper advice.</p>
+      <div class="time"><span>Mon – Sat (Morning)</span><b>6:00 AM – 11:00 AM</b></div>
+      <div class="time"><span>Mon – Sat (Evening)</span><b>4:00 PM – 11:00 PM</b></div>
+      <div class="time"><span>Sunday</span><b>8:00 AM – 12:00 PM</b></div>
+    </div>
+    <form class="box" id="bmiForm">
+      <input type="number" id="h" placeholder="Height (cm)" min="50" max="250" required>
+      <input type="number" id="w" placeholder="Weight (kg)" min="20" max="300" required>
+      <button class="btn main" type="submit">Calculate</button>
+      <div id="bmiOut"></div>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="info reveal">
+      <span class="tag">Contact</span>
+      <h2>Join <span>today</span></h2>
+      <p class="sub">Send us a message or message on WhatsApp and we will reply soon.</p>
+      <p><b>Location</b>Bahawalpur, Punjab, Pakistan</p>
+      <p><b>Phone / WhatsApp</b><a href="https://wa.me/923480746306" target="_blank">+92 348 0746306</a></p>
+      <p><b>Email</b><a href="mailto:adeelbwp79@gmail.com">adeelbwp79@gmail.com</a></p>
+    </div>
+    <form class="box reveal" id="joinForm">
+      <input type="text" placeholder="Your Name" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <select required>
+        <option value="">Choose a plan</option>
+        <option>Basic</option><option>Standard</option><option>Premium</option>
+      </select>
+      <textarea placeholder="Your message (optional)"></textarea>
+      <button class="btn main" type="submit">Send Request</button>
+      <div id="ok"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> IronCore Fitness · Demo website · <a href="index.html">← Back to portfolio</a></div>
+</footer>
+
+<script>
+const links=document.getElementById('links');
+document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+document.getElementById('y').textContent=new Date().getFullYear();
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.querySelectorAll('[data-n]').forEach(n=>{
+    const t=+n.dataset.n,s=n.dataset.s||'';let v=0;
+    const id=setInterval(()=>{v+=Math.ceil(t/40);if(v>=t){v=t;clearInterval(id)}n.textContent=v+s},35);
+  });
+  co.unobserve(e.target);
+}),{threshold:.4});
+co.observe(document.querySelector('.stats'));
+
+// BMI
+document.getElementById('bmiForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const h=+document.getElementById('h').value/100,w=+document.getElementById('w').value;
+  const b=w/(h*h);
+  let c=b<18.5?'Underweight':b<25?'Normal':b<30?'Overweight':'Obese';
+  document.getElementById('bmiOut').textContent='Your BMI: '+b.toFixed(1)+' ('+c+')';
+});
+
+// Join form (demo)
+document.getElementById('joinForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('ok').textContent='Thank you! We received your request and will contact you soon.';
+  e.target.reset();
+});
+</script>
+</body>
+</html>
